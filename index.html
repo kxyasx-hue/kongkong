@@ -1,277 +1,2010 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>点我</title>
-    
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>泥嚎</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动治愈乐园 ✨</title>
     <style>
-        /* 全局初始化+性能优化+防误选 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            user-select: none; /* 防止误选文字破坏体验 */
-            pointer-events: auto;
+        /* ========== 全局基础样式 ========== */
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; user-select: none; 
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
         }
-        /* ✅ 背景双层互动：流动渐变+随机漂浮爱心 双特效！全站灵魂 */
+        
         body {
-            width: 100%;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 0;
-            /* 粉白流动渐变背景：速度放缓更柔和，流动感十足不晃眼 */
+            overflow-x: hidden;
             background: linear-gradient(135deg, #fff0f3, #fffcfd, #ffffff, #fffcfd);
             background-size: 300% 300%;
             animation: bgMove 20s ease infinite alternate;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
-            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-            overflow-x: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0 25px;
         }
-        /* 背景缓慢流动动画 */
+        
         @keyframes bgMove {
             0% { background-position: 0% 0%; }
             100% { background-position: 100% 100%; }
         }
-        /* ✅ 背景互动1：随机漂浮小爱心，缓慢游动+渐变透明，满屏温柔，不遮挡内容 */
+        
         .bg-heart {
             position: absolute;
             color: #f0b7c0;
-            font-size: 12px;
+            font-size: 10px;
             opacity: 0.4;
             pointer-events: none;
             animation: bgHeartFloat 15s linear infinite;
         }
+        
         @keyframes bgHeartFloat {
             0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
             10% { opacity: 0.5; }
             90% { opacity: 0.5; }
             100% { transform: translateY(-20px) rotate(720deg); opacity: 0; }
         }
-        /* ✅ 核心容器：超质感玻璃磨砂+双层互动（悬浮抬升+呼吸柔光） */
-        .container {
-            width: 90%;
-            max-width: 750px;
+        
+        /* ========== 主标题区域 ========== */
+        .main-title-section {
+            width: 95%;
+            max-width: 1200px;
+            margin-bottom: 8px;
             text-align: center;
-            padding: 45px 35px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-radius: 40px;
-            box-shadow: 0 8px 32px rgba(229, 152, 155, 0.12), 
-                        0 2px 10px rgba(212, 135, 141, 0.08),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(232, 143, 160, 0.15);
-            position: relative;
-            transition: all 0.5s ease;
-            z-index: 2;
-            /* 容器呼吸柔光：缓慢明暗交替，高级氛围感 */
-            animation: containerGlow 8s ease infinite alternate;
         }
-        @keyframes containerGlow {
-            0% { box-shadow: 0 8px 32px rgba(229, 152, 155, 0.12), 0 2px 10px rgba(212, 135, 141, 0.08),inset 0 1px 0 rgba(255,255,255,0.95); }
-            100% { box-shadow: 0 8px 35px rgba(229, 152, 155, 0.18), 0 2px 12px rgba(212, 135, 141, 0.12),inset 0 1px 0 rgba(255,255,255,0.95); }
-        }
-        /* 容器悬浮互动：抬升+阴影加深+微放大，触感十足 */
-        .container:hover {
-            transform: translateY(-6px) scale(1.008);
-            box-shadow: 0 15px 45px rgba(229, 152, 155, 0.2), 
-                        0 5px 18px rgba(212, 135, 141, 0.12),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        }
-        /* ✅ 标题区域：互动天花板！4重互动+原有爱心飘落，点击/悬浮都有惊喜 */
+        
         .title-wrap {
             position: relative;
             display: inline-block;
             cursor: pointer;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
+        
         h1 {
             background: linear-gradient(120deg, #e88fa0, #d17a89, #c26d7c, #a85a68);
             -webkit-background-clip: text;
+            background-clip: text;
             color: transparent;
-            font-size: 54px;
+            font-size: 36px;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 1px;
             text-shadow: 0 0 4px rgba(229,152,155,0.3);
             transition: all 0.3s ease;
         }
-        /* 标题互动1：点击轻微放大+震颤，反馈感强 */
-        .title-wrap:active h1 { transform: scale(1.05) rotate(0.5deg); }
-        /* 标题互动2：两侧爱心 hover 变色+放大+跳动，灵动治愈 */
+        
+        .title-wrap:active h1 { 
+            transform: scale(1.05) rotate(0.5deg); 
+        }
+        
         .title-wrap::before, .title-wrap::after {
             content: "♥";
             color: #f0b7c0;
-            font-size: 24px;
+            font-size: 14px;
             opacity: 0.7;
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
             transition: all 0.4s ease;
         }
-        .title-wrap::before { left: -40px; }
-        .title-wrap::after { right: -40px; }
+        
+        .title-wrap::before { 
+            left: -25px; 
+        }
+        
+        .title-wrap::after { 
+            right: -25px; 
+        }
+        
         .title-wrap:hover::before, .title-wrap:hover::after {
             color: #e08c92;
             opacity: 1;
             transform: translateY(-55%) scale(1.2);
             animation: heartJump 0.6s ease infinite alternate;
         }
+        
         @keyframes heartJump {
             0% { transform: translateY(-55%) scale(1.2); }
             100% { transform: translateY(-45%) scale(1.25); }
         }
-        /* ✅ 图片区域：3重升级互动！点击放大+双击回弹+悬浮超灵动，爱不释手 */
-        img {
-            max-width: 28%;
+        
+        /* ========== 新增信息工位 ========== */
+        .contact-info {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            letter-spacing: 0.3px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(232, 143, 160, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* ========== 主容器布局 ========== */
+        .main-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        /* ========== 顶部功能区（横向布局） ========== */
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* 时间信息栏（紧凑设计）【核心修改：三个卡片完全等宽】 */
+        .info-bar {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 8px 12px;
+            box-shadow: 0 2px 8px rgba(229, 152, 155, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(232, 143, 160, 0.15);
+        }
+        
+        .info-card {
+            background-color: rgba(255, 247, 251, 0.8);
+            padding: 6px 10px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(255,182,193,0.05);
+            border: 1px solid rgba(255,182,193,0.1);
+            backdrop-filter: blur(5px);
+            flex: 1 !important; /* 强制三个卡片均分宽度，核心等宽代码 */
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .info-title { 
+            font-size: 0.7rem;
+            color: #999; 
+            margin-bottom: 3px; 
+            font-weight: 500; 
+            white-space: nowrap;
+        }
+        
+        .info-value { 
+            font-size: 0.95rem; 
+            color: #ff8fb1; 
+            font-weight: 600; 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .info-card.time-week .info-value { 
+            font-size: 1.05rem;
+        }
+        
+        .info-card.offwork { 
+            background: rgba(240, 245, 255, 0.8); 
+        }
+        
+        .info-card.offwork .info-title { 
+            font-size: 0.75rem; 
+            color: #4a89e9; 
+        }
+        
+        .info-card.offwork .info-value { 
+            font-size: 1.1rem; 
+            color: #2d70e0; 
+            letter-spacing: 0.5px; 
+        }
+        
+        .info-value.rest { 
+            color: #6aa1f0; 
+        }
+        
+        /* ✅ 优化1：节日倒计时改为单行，选择框和倒计时在一行 */
+        .holiday-content { 
+            display: flex; 
+            flex-direction: row; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+        
+        .holiday-countdown-text {
+            font-size: 0.95rem; 
+            color: #ff7aa2; 
+            font-weight: 600;
+            white-space: nowrap; 
+            flex: 1;
+            text-align: center;
+        }
+        
+        .holiday-past { 
+            color: #999; 
+            font-size: 0.85rem; 
+        }
+        
+        /* ✅ 优化1：节日筛选框缩短宽度，和倒计时在同一行 */
+        #holidaySelect {
+            width: 60% !important;
+            padding: 3px 5px; 
+            border-radius: 5px; 
+            border: 1px solid #f5d9e2;
+            background: rgba(255, 248, 250, 0.8); 
+            color: #c77090; 
+            font-size: 0.65rem; 
+            font-weight: 400;
+            outline: none; 
+            cursor: pointer; 
+            box-shadow: none;
+            backdrop-filter: blur(5px);
+            min-width: 60px;
+        }
+        
+        #holidaySelect option { 
+            color: #666; 
+            background: #fff; 
+            font-size: 0.7rem; 
+        }
+        
+        /* ========== 游戏区域（紧凑设计） ========== */
+        .game-section {
+            width: 100%;
+            height: 280px;
+            background-color: rgba(255, 230, 242, 0.7);
+            border-radius: 16px;
+            padding: 10px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(255,182,193,0.1);
+            cursor: crosshair;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,182,193,0.15);
+        }
+        
+        #physicsCanvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .instructions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255,255,255,0.92);
+            padding: 6px 8px;
+            border-radius: 8px;
+            min-width: 110px;
+            font-size: 0.7rem;
+            box-shadow: 0 1px 5px rgba(229,152,155,0.05);
+            z-index: 90;
+            color: #555;
+            line-height: 1.4;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(232,143,160,0.1);
+        }
+        
+        .instructions li { 
+            list-style: none; 
+            margin-bottom: 2px; 
+        }
+        
+        .instructions kbd {
+            background: rgba(240, 247, 255, 0.7);
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-size: 0.65rem;
+            color: #2d70e0;
+            font-weight: 600;
+        }
+        
+        /* ========== 眼睛交互游戏样式（紧凑版） ========== */
+        .face-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+            z-index: 100;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .blush {
+            width: 40px;
+            height: 20px;
+            background-color: #ffc2d1;
+            border-radius: 50%;
+            opacity: 0;
+            position: absolute;
+            top: 120px;
+            filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+        
+        .blush.left { 
+            left: 5px; 
+        }
+        
+        .blush.right { 
+            right: 5px; 
+        }
+        
+        .face-box.laugh .blush { 
+            opacity: 0.75; 
+        }
+        
+        .eyes-box { 
+            display: flex; 
+            gap: 40px;
+        }
+        
+        .eye {
+            width: 130px;
+            height: 130px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.15), inset 0 0 5px rgba(255, 182, 193, 0.2);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .eye-ball {
+            width: 50px;
+            height: 50px;
+            background-color: #ff8fb1;
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 5px rgba(226, 80, 152, 0.3);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .eye-pupil {
+            width: 20px;
+            height: 20px;
+            background-color: #e66799;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .eye-pupil::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+        }
+        
+        .mouth {
+            width: 100px;
+            height: 35px;
+            margin-top: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .mouth::after {
+            content: '';
+            position: absolute;
+            width: 75px;
+            height: 10px;
+            left: 12px;
+            top: 8px;
+            border-radius: 0 0 30px 30px;
+            background-color: #e66799;
+            transform: scaleY(0.3);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .mouth.smile::after { 
+            height: 22px;
+            transform: scaleY(1); 
+            width: 80px;
+            left: 10px;
+        }
+        
+        .mouth.laugh::after { 
+            height: 26px;
+            transform: scaleY(1.2); 
+            width: 85px;
+            left: 8px;
+            background-color: #e06092; 
+        }
+        
+        .sakura {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ffc2d1;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.6;
+        }
+        
+        .sakura::before, .sakura::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ffc2d1;
+            border-radius: 50%;
+        }
+        
+        .sakura::before { 
+            top: -2px; 
+            left: 0; 
+        }
+        
+        .sakura::after { 
+            top: 0; 
+            left: -2px; 
+        }
+        
+        /* ========== 新增：双列布局容器 ========== */
+        .dual-column {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            align-items: flex-start; /* 确保两个面板顶部对齐 */
+        }
+        
+        @media (max-width: 900px) {
+            .dual-column {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* ========== 今日代办事项 ✅ 核心修改：固定高度，适配三个待办事项 ========== */
+        .todo-section, .food-section {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 3px 15px rgba(229, 152, 155, 0.12), 
+                        0 1px 6px rgba(212, 135, 141, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(232, 143, 160, 0.15);
+            position: relative;
+            transition: all 0.3s ease;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 18px 15px 15px; /* 统一顶部内边距为18px */
+            flex: 1;
+            height: 280px; /* ✅ 缩短高度，适配三个待办事项 */
+            min-height: 280px; /* ✅ 最小高度相同 */
+            max-height: 280px; /* ✅ 最大高度相同，完全固定 */
+        }
+        
+        /* ✅ 核心修改：强制两个标题在同一条水平线上 */
+        .todo-title, .food-title {
+            color: #e08c92;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 12px 0 !important; /* 减少下边距，更紧凑 */
+            padding: 0 !important; /* 强制清除内边距 */
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 28px; /* 稍微降低高度，更紧凑 */
+            line-height: 28px; /* 固定相同行高 */
+            position: relative;
+            min-height: 28px; /* 最小高度相同 */
+        }
+        
+        .todo-title::before {
+            content: "✅";
+            font-size: 1rem;
+        }
+        
+        .todo-add {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 10px; /* 减少边距，更紧凑 */
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ✅ 核心修改2：代办输入框加长加宽，输入区域更充裕 */
+        #todoInput {
+            flex: 1;
+            max-width: 420px;
+            min-width: 200px;
+            padding: 10px 14px; /* 减少内边距，更紧凑 */
+            border-radius: 22px;
+            border: 1px solid #f5d9e2;
+            background: rgba(255, 248, 250, 0.9);
+            color: #333;
+            font-size: 0.9rem; /* 稍微减小字体 */
+            outline: none;
+            transition: all 0.3s ease;
+            user-select: text;
+            height: 40px; /* 减少高度 */
+        }
+        
+        #todoInput:focus {
+            border-color: #e08c92;
+            box-shadow: 0 0 0 2px rgba(224,140,146,0.1);
+        }
+        
+        /* ✅ 修改：添加按钮缩短一半长度 */
+        .todo-add-btn {
+            background: linear-gradient(135deg, #ff8fb1, #e66799);
+            color: white;
+            border: none;
+            padding: 0 16px; /* 减少内边距，更紧凑 */
+            border-radius: 20px;
+            font-size: 0.9rem; /* 减小字体 */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 12px rgba(230, 103, 153, 0.3);
+            letter-spacing: 0.5px;
+            min-width: 80px; /* 进一步缩短按钮 */
+            max-width: 90px; /* 最大宽度限制 */
+            height: 40px; /* 和输入框等高 */
+            white-space: nowrap; /* 防止文字换行 */
+            flex-shrink: 0; /* 防止按钮被压缩 */
+        }
+        
+        /* 美食按钮保持原样 */
+        .food-button {
+            background: linear-gradient(135deg, #ff8fb1, #e66799);
+            color: white;
+            border: none;
+            padding: 12px 25px; /* 稍微减小内边距 */
+            border-radius: 20px;
+            font-size: 1rem; /* 稍微减小字体 */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 12px rgba(230, 103, 153, 0.3);
+            letter-spacing: 0.5px;
+            min-width: 160px; /* 稍微减小 */
+        }
+        
+        .todo-add-btn:hover, .food-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(230, 103, 153, 0.4);
+            background: linear-gradient(135deg, #ff9ec0, #f075a8);
+        }
+        
+        .todo-add-btn:active, .food-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(230, 103, 153, 0.3);
+        }
+        
+        /* ✅ 优化：待办列表固定高度，适配三个待办事项 */
+        .todo-list {
+            list-style: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* 减少间距，更紧凑 */
+            height: 160px; /* ✅ 固定高度，适配三个待办事项 */
+            min-height: 160px; /* ✅ 设置最小高度 */
+            overflow-y: auto; /* ✅ 超出部分滚动 */
+            padding: 6px 4px 6px 6px; /* 减少内边距 */
+            position: relative; /* 为提示语居中做准备 */
+        }
+        
+        /* ✅ 优化：空状态提示语在空白部分居中 */
+        .todo-empty {
+            color: #999;
+            font-size: 0.85rem; /* 减小字体 */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+        }
+        
+        .todo-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .todo-list::-webkit-scrollbar-thumb {
+            background: #f0b7c0;
+            border-radius: 2px;
+        }
+        
+        .todo-item {
+            background: white;
+            padding: 8px 10px; /* 减少内边距，更紧凑 */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        
+        .todo-item:hover {
+            transform: translateX(2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        
+        .todo-checkbox {
+            width: 16px; /* 减小尺寸 */
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #ff8fb1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .todo-checkbox.checked {
+            background: #ff8fb1;
+            border-color: #ff8fb1;
+        }
+        
+        .todo-checkbox.checked::after {
+            content: "✓";
+            color: white;
+            font-size: 10px; /* 减小字体 */
+            font-weight: bold;
+        }
+        
+        .todo-text {
+            flex: 1;
+            text-align: left;
+            font-size: 0.85rem; /* 减小字体 */
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .todo-text.completed {
+            color: #999;
+            text-decoration: line-through;
+            text-decoration-color: #ff8fb1;
+            opacity: 0.7;
+        }
+        
+        /* ✅ 优化2：删除按钮更显眼 */
+        .todo-delete {
+            color: #e08c92; /* 改为粉色，更显眼 */
+            background: rgba(224, 140, 146, 0.1); /* 添加背景色 */
+            border: none;
+            font-size: 1.1rem; /* 减小字体 */
+            cursor: pointer;
+            flex-shrink: 0;
+            width: 24px; /* 减小尺寸 */
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+        
+        .todo-delete:hover {
+            color: #fff;
+            background: #e08c92;
+            transform: scale(1.1);
+        }
+        
+        /* ========== 美食功能区域 ✅ 修改：固定高度，去掉菜品类别信息 ========== */
+        .food-section {
+            padding: 18px 15px 15px; /* 与代办区域相同的内边距 */
+        }
+        
+        .food-title::before {
+            content: "🍽️";
+            font-size: 1.2rem;
+        }
+        
+        .food-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* 调整间距 */
+            width: 100%;
+            height: 100%; /* 使用父容器高度 */
+            justify-content: center; /* 垂直居中 */
+        }
+        
+        /* 美食结果区域优化 ✅ 调整：去掉菜品类别信息，优化布局 */
+        .food-result {
+            background: white;
+            padding: 18px; /* 减少内边距 */
+            border-radius: 12px;
+            font-size: 1.3rem; /* 减小字体 */
+            font-weight: 600;
+            color: #e66799;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            min-height: 70px; /* 减少最小高度 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 0; /* 去掉下边距，因为去掉了菜品类别 */
+            width: 100%;
+            max-width: 380px; /* 减小宽度 */
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .food-result.highlighted {
+            animation: foodHighlight 0.8s ease;
+            background: linear-gradient(135deg, rgba(255, 143, 177, 0.1), rgba(230, 103, 153, 0.05));
+        }
+        
+        @keyframes foodHighlight {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* ========== 内容区域（紧凑设计） ========== */
+        .content-section {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 18px; /* 减少内边距 */
+            box-shadow: 0 3px 15px rgba(229, 152, 155, 0.12), 
+                        0 1px 6px rgba(212, 135, 141, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(232, 143, 160, 0.15);
+            position: relative;
+            transition: all 0.3s ease;
+            z-index: 2;
+            animation: containerGlow 8s ease infinite alternate;
+            text-align: center;
+        }
+        
+        @keyframes containerGlow {
+            0% { box-shadow: 0 3px 15px rgba(229, 152, 155, 0.12), 0 1px 6px rgba(212, 135, 141, 0.08), inset 0 1px 0 rgba(255,255,255,0.95); }
+            100% { box-shadow: 0 3px 18px rgba(229, 152, 155, 0.18), 0 1px 8px rgba(212, 135, 141, 0.12), inset 0 1px 0 rgba(255,255,255,0.95); }
+        }
+        
+        .content-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(229, 152, 155, 0.18), 
+                        0 2px 8px rgba(212, 135, 141, 0.12);
+        }
+        
+        .content-image {
+            max-width: 30%;
             display: block;
-            margin: 12px auto;
-            border-radius: 28px;
-            box-shadow: 0 4px 15px rgba(229, 152, 155, 0.15), 0 1px 5px rgba(0,0,0,0.05);
+            margin: 6px auto; /* 减少外边距 */
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(229, 152, 155, 0.15), 0 1px 3px rgba(0,0,0,0.05);
             transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
             object-fit: contain;
             cursor: zoom-in;
             position: relative;
         }
-        /* 图片互动1：悬浮 放大+上移+微旋转+提亮+饱和+阴影加深，灵动到极致 */
-        img:hover {
-            transform: scale(1.07) translateY(-6px) rotate(2deg);
-            filter: brightness(1.12) contrast(1.05) saturate(1.1);
-            box-shadow: 0 12px 35px rgba(229, 152, 155, 0.25), 0 4px 12px rgba(0,0,0,0.1);
+        
+        .content-image:hover {
+            transform: scale(1.05) translateY(-3px);
+            filter: brightness(1.1) contrast(1.05) saturate(1.1);
+            box-shadow: 0 6px 18px rgba(229, 152, 155, 0.25), 0 3px 8px rgba(0,0,0,0.1);
         }
-        /* 图片互动2：点击超大放大，细节拉满 */
-        img:active {
-            max-width: 62%;
-            border-radius: 15px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-            transform: translateY(-3px) rotate(0deg);
+        
+        .content-image:active {
+            max-width: 65%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
             z-index: 99;
             cursor: zoom-out;
         }
-        /* ✅ 文字区域：全文字专属互动！重点高亮+普通文字+点击反馈，字字有互动 */
+        
         .text-wrap {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(15px);
             animation: fadeInUp 0.8s ease forwards;
             animation-delay: 0.3s;
         }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-        /* 普通文字互动：hover 文字柔粉光晕+轻微放大，温柔不突兀 */
+        
+        @keyframes fadeInUp { 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
+        }
+        
+        /* ✅ 统一字号：页面中小字、中字、大字字号一致 */
         p {
-            font-size: 21px;
-            line-height: 2;
+            font-size: 0.95rem; /* 减小字体 */
+            line-height: 1.6;
             color: #555558;
-            letter-spacing: 1px;
-            margin: 8px 0;
+            letter-spacing: 0.5px;
+            margin: 5px 0; /* 减少边距 */
             transition: all 0.3s ease;
             cursor: default;
         }
+        
         p:hover {
             color: #49494b;
-            text-shadow: 0 0 8px rgba(240,183,192,0.2);
+            text-shadow: 0 0 4px rgba(240,183,192,0.2);
             transform: scale(1.01);
         }
-        /* ✅ 核心金句：顶级互动！无下划线 渐变高亮+hover变色+放大+柔影，一眼吸睛，重点突出 */
+        
         .highlight {
             color: #e08c92;
             font-weight: 600;
             background: linear-gradient(to right, rgba(240, 183, 192, 0.3), rgba(224, 140, 146, 0.2));
-            padding: 3px 9px;
-            border-radius: 8px;
+            padding: 2px 6px; /* 减少内边距 */
+            border-radius: 6px;
             transition: all 0.4s ease;
+            display: inline-block;
+            font-size: 0.95rem; /* 减小字体 */
         }
-        /* 重点文字互动：hover 背景渐变加深+文字变色+轻微放大+光晕，核心金句瞬间出彩 */
+        
         .highlight:hover {
             background: linear-gradient(to right, rgba(240, 183, 192, 0.45), rgba(224, 140, 146, 0.35));
             color: #d17a89;
             transform: scale(1.03);
-            text-shadow: 0 0 6px rgba(224,140,146,0.3);
+            text-shadow: 0 0 5px rgba(224,140,146,0.3);
         }
-        /* ✅ 底部彩蛋：双层互动！爱心呼吸闪烁+hover跳动+点击掉落小爱心，收尾满分 */
+        
         .footer-decor {
-            width: 150px;
-            height: 2px;
+            width: 100px;
+            height: 1px;
             background: linear-gradient(90deg, transparent, #f0b7c0, transparent);
-            margin: 25px auto 0;
+            margin: 10px auto 0; /* 减少外边距 */
             opacity: 0.6;
             position: relative;
             cursor: pointer;
             transition: all 0.3s ease;
         }
+        
         .footer-decor::after {
             content: "♥";
             color: #e08c92;
-            font-size: 16px;
+            font-size: 11px;
             position: absolute;
-            top: -8px;
+            top: -4px;
             left: 50%;
             transform: translateX(-50%);
             animation: heartBeat 2s ease infinite alternate;
         }
+        
         @keyframes heartBeat {
             0% { transform: translateX(-50%) scale(0.9); opacity: 0.7; }
             100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
         }
-        /* 底部互动：hover 装饰线变宽+爱心变大+跳动，点击也掉爱心 */
+        
         .footer-decor:hover {
             opacity: 1;
-            height: 2.5px;
+            height: 1.5px;
             background: linear-gradient(90deg, transparent, #e08c92, transparent);
         }
+        
         .footer-decor:hover::after {
             animation: heartBeat 0.8s ease infinite alternate;
-            font-size: 18px;
+            font-size: 12px;
         }
-        /* ✅ 飘落爱心粒子：原有保留+升级样式，更圆润+更多数量，飘落更丝滑 */
+        
+        /* 飘落爱心粒子 */
         .heart {
             position: absolute;
             color: #e08c92;
-            font-size: 18px;
+            font-size: 12px;
             pointer-events: none;
             animation: heartFall 2.2s ease forwards;
             text-shadow: 0 0 3px rgba(224,140,146,0.2);
+            z-index: 999;
         }
+        
         @keyframes heartFall {
             0% { opacity: 1; transform: translateY(0) rotate(0deg); }
-            100% { opacity: 0; transform: translateY(220px) rotate(720deg); }
+            100% { opacity: 0; transform: translateY(200px) rotate(720deg); }
+        }
+        
+        /* ========== 响应式适配 ========== */
+        @media (max-width: 900px) {
+            .main-title-section {
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 30px;
+            }
+            
+            .title-wrap::before, .title-wrap::after {
+                font-size: 12px;
+            }
+            
+            .title-wrap::before { 
+                left: -20px; 
+            }
+            
+            .title-wrap::after { 
+                right: -20px; 
+            }
+            
+            .game-section {
+                height: 250px;
+            }
+            
+            .eyes-box { 
+                gap: 30px; 
+            }
+            
+            .eye { 
+                width: 110px; 
+                height: 110px; 
+            }
+            
+            .eye-ball { 
+                width: 45px; 
+                height: 45px; 
+            }
+            
+            .eye-pupil {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .eye-pupil::after {
+                width: 6px;
+                height: 6px;
+                top: 3px;
+                left: 3px;
+            }
+            
+            .mouth {
+                width: 90px;
+                margin-top: 15px;
+            }
+            
+            .blush {
+                top: 105px;
+                width: 35px;
+                height: 18px;
+            }
+            
+            .info-bar {
+                flex-wrap: wrap;
+            }
+            
+            .info-card {
+                min-width: 120px;
+                flex: 1 !important;
+            }
+            
+            /* 响应式调整节日倒计时 */
+            .holiday-content {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            #holidaySelect {
+                width: 90% !important;
+            }
+            
+            /* 移动端调整待办和美食区域 */
+            .dual-column {
+                flex-direction: column;
+            }
+            
+            /* 移动端调整美食结果框 */
+            .food-result {
+                max-width: 100%;
+            }
+            
+            /* 移动端调整按钮 */
+            .food-button {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+                min-width: 140px;
+            }
+            
+            /* 移动端确保标题仍然对齐 */
+            .todo-title, .food-title {
+                height: 26px;
+                line-height: 26px;
+                min-height: 26px;
+                font-size: 1.1rem;
+            }
+            
+            /* 移动端调整面板高度 */
+            .todo-section, .food-section {
+                height: auto; /* 移动端改为自动高度 */
+                min-height: 260px;
+                max-height: none;
+            }
+            
+            .todo-list {
+                height: 150px; /* 移动端调整待办列表高度 */
+                min-height: 150px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .title-wrap::before, .title-wrap::after {
+                display: none;
+            }
+            
+            .game-section {
+                height: 220px;
+            }
+            
+            .eyes-box {
+                gap: 20px;
+            }
+            
+            .eye {
+                width: 95px;
+                height: 95px;
+            }
+            
+            .eye-ball {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .eye-pupil {
+                width: 15px;
+                height: 15px;
+            }
+            
+            .eye-pupil::after {
+                width: 5px;
+                height: 5px;
+                top: 2px;
+                left: 2px;
+            }
+            
+            .mouth {
+                width: 75px;
+                margin-top: 12px;
+            }
+            
+            .blush {
+                top: 85px;
+                width: 30px;
+                height: 15px;
+            }
+            
+            .instructions {
+                display: none;
+            }
+            
+            .content-image {
+                max-width: 50%;
+            }
+            
+            .content-image:active {
+                max-width: 85%;
+            }
+            
+            .info-bar {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .info-card {
+                width: 100%;
+                max-width: none;
+            }
+            
+            /* 移动端适配：输入框宽度自适应满分 */
+            #todoInput {
+                max-width: 100%;
+                min-width: unset;
+                width: 100%;
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            
+            .contact-info {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+            
+            /* 移动端调整按钮 */
+            .todo-add-btn, .food-button {
+                font-size: 0.85rem;
+                padding: 8px 15px;
+            }
+            
+            .todo-add-btn {
+                min-width: 70px;
+            }
+            
+            .food-button {
+                min-width: 120px;
+            }
+            
+            /* 移动端调整待办添加按钮在移动端 */
+            .todo-add {
+                flex-wrap: wrap; /* 允许换行 */
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            #todoInput {
+                margin-bottom: 0;
+            }
+            
+            .todo-add-btn {
+                width: 100%; /* 移动端让按钮占满宽度 */
+                max-width: 100%;
+                min-width: auto;
+            }
+            
+            /* 移动端调整面板高度 */
+            .todo-section, .food-section {
+                min-height: 240px;
+            }
+            
+            .todo-list {
+                height: 130px; /* 移动端调整待办列表高度 */
+                min-height: 130px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- 主标题 -->
+    <div class="main-title-section">
         <div class="title-wrap" id="titleWrap">
             <h1>真点啊，你好捧场！</h1>
         </div>
-        <br><br>
-        <img src="https://s41.ax1x.com/2026/01/15/pZrw3RA.jpg">
-        <div class="text-wrap">
-            <p>朋友，既然这样那休息一下，做个眼保健操</p>
-            <img src="https://s41.ax1x.com/2026/01/15/pZrwP54.jpg">
-            <p>然后，如果现在感觉压力很大，没关系<br>
-            <span class="highlight">“煎”和“熬”都是可以变美味的方式，“加油”也是噢0v0~</span></p>
+        <!-- 新增信息工位 -->
+        <div class="contact-info">
+            工位：5F-513 欢迎致电：17337887939
         </div>
-        <div class="footer-decor" id="footerDecor"></div>
     </div>
 
-    <!-- ✅ 超级重磅：全站多区域爱心互动JS 【标题点击+底部点击+页面任意处点击 都掉爱心】+ 背景自动生成漂浮爱心 -->
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 顶部功能区 -->
+        <div class="top-section">
+            <!-- 时间信息栏【已修改：三个卡片完全等宽】 -->
+            <div class="info-bar">
+                <div class="info-card time-week">
+                    <div class="info-title">当前时间</div>
+                    <div class="info-value" id="currentTimeWeek">--:--:-- | --</div>
+                </div>
+                <div class="info-card offwork">
+                    <div class="info-title">⏰ 距离下班</div>
+                    <div class="info-value" id="offWorkTime">--:--:--</div>
+                </div>
+                <div class="info-card holiday">
+                    <div class="info-title">节日倒计时</div>
+                    <div class="holiday-content">
+                        <!-- ✅ 修改1：移除自动匹配选项 -->
+                        <select id="holidaySelect">
+                            <option value="元旦">元旦 (2026.01.01)</option>
+                            <option value="春节">春节 (2026.02.15)</option>
+                            <option value="清明节">清明节 (2026.04.04)</option>
+                            <option value="劳动节">劳动节 (2026.05.01)</option>
+                            <option value="端午节">端午节 (2026.06.19)</option>
+                            <option value="中秋节">中秋节 (2026.09.25)</option>
+                            <option value="国庆节">国庆节 (2026.10.01)</option>
+                            <option value="2027元旦">2027元旦 (2027.01.01)</option>
+                        </select>
+                        <div id="holidayCountdown" class="holiday-countdown-text">加载中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏区域 -->
+            <div class="game-section" id="gameSection">
+                <canvas id="physicsCanvas"></canvas>
+                <div class="face-box" id="faceBox">
+                    <div class="blush left"></div>
+                    <div class="blush right"></div>
+                    <div class="eyes-box">
+                        <div class="eye" id="eye1">
+                            <div class="eye-ball" id="eyeBall1"><div class="eye-pupil"></div></div>
+                        </div>
+                        <div class="eye" id="eye2">
+                            <div class="eye-ball" id="eyeBall2"><div class="eye-pupil"></div></div>
+                        </div>
+                    </div>
+                    <div class="mouth" id="mouth"></div>
+                </div>
+                <div class="instructions">
+                    <li><kbd>1-4</kbd> 切换重力方向</li>
+                    <li><kbd>点击屏幕</kbd> 生成图形</li>
+                    <li><kbd>空格键</kbd> 一键清空画布</li>
+                </div>
+            </div>
+        </div>
+
+        <!-- 双列布局：待办事项和美食功能并排 -->
+        <div class="dual-column">
+            <!-- 今日代办事项 【已删除清空按钮，纯本地存储】 -->
+            <div class="todo-section">
+                <div class="todo-title">营销待办事项</div>
+                <div class="todo-add">
+                    <input type="text" id="todoInput" placeholder="输入待办内容，回车快速添加...">
+                    <button class="todo-add-btn" id="todoAddBtn">添加</button>
+                </div>
+                <ul class="todo-list" id="todoList"></ul>
+            </div>
+
+            <!-- 美食功能区域 -->
+            <div class="food-section">
+                <div class="food-title">今天吃啥？</div>
+                <div class="food-container">
+                    <div class="food-result" id="foodResult">
+                        点击按钮抽取今日美食
+                    </div>
+                    <button class="food-button" id="foodButton">妈咪妈咪哄</button>
+                    <!-- ✅ 移除了菜品类别信息 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-section">
+            <img class="content-image" src="https://s41.ax1x.com/2026/01/15/pZrw3RA.jpg">
+            <div class="text-wrap">
+                <p>朋友，既然这样那休息一下，做个眼保健操</p>
+                <img class="content-image" src="https://s41.ax1x.com/2026/01/15/pZrwP54.jpg">
+                <p>然后，如果现在感觉压力很大，没关系<br>
+                <span class="highlight">"煎"和"熬"都是可以变美味的方式，"加油"也是噢0v0~</span></p>
+            </div>
+            <div class="footer-decor" id="footerDecor"></div>
+        </div>
+    </div>
+
     <script>
+        // ===================== 时间/节日功能 =====================
+        const HOLIDAYS = [
+            { name: "元旦", date: new Date(2026, 0, 1) },
+            { name: "春节", date: new Date(2026, 1, 15) },
+            { name: "清明节", date: new Date(2026, 3, 4) },
+            { name: "劳动节", date: new Date(2026, 4, 1) },
+            { name: "端午节", date: new Date(2026, 5, 19) },
+            { name: "中秋节", date: new Date(2026, 8, 25) },
+            { name: "国庆节", date: new Date(2026, 9, 1) },
+            { name: "2027元旦", date: new Date(2027, 0, 1) }
+        ];
+        
+        // ✅ 修改1：移除自动匹配，默认选择第一个节日
+        let currentSelectedHoliday = '元旦';
+        const holidaySelect = document.getElementById('holidaySelect');
+        
+        // 设置默认选项
+        holidaySelect.value = currentSelectedHoliday;
+
+        function getHolidayObj(holidayName) {
+            return HOLIDAYS.find(item => item.name === holidayName);
+        }
+
+        function getNextHoliday(now) {
+            const futureHolidays = HOLIDAYS.filter(holiday => holiday.date > now);
+            if(futureHolidays.length > 0){
+                return futureHolidays.sort((a,b) => a.date - b.date)[0];
+            } else {
+                return null;
+            }
+        }
+
+        function updateHolidayCountdown() {
+            const now = new Date();
+            const countdownEl = document.getElementById('holidayCountdown');
+            let targetHoliday = null;
+
+            // ✅ 修改：移除自动匹配逻辑，直接使用当前选择的节日
+            targetHoliday = getHolidayObj(currentSelectedHoliday);
+
+            if(!targetHoliday){
+                countdownEl.textContent = "节日已过完";
+                countdownEl.className = "holiday-countdown-text holiday-past";
+            }else{
+                const timeDiff = targetHoliday.date - now;
+                const diffDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                const holidayName = targetHoliday.name.replace(/2027|2026/g, '');
+                
+                if(diffDays <= 0){
+                    countdownEl.textContent = `${holidayName} 已过去`;
+                    countdownEl.className = "holiday-countdown-text holiday-past";
+                }else{
+                    // ✅ 修改：将"距离XX节 XX天"改为"还有XX天！"
+                    countdownEl.textContent = `还有${diffDays}天！`;
+                    countdownEl.className = "holiday-countdown-text";
+                }
+            }
+        }
+        
+        holidaySelect.addEventListener('change', function(){
+            currentSelectedHoliday = this.value;
+            updateHolidayCountdown();
+        });
+
+        function updateTimeInfo() {
+            const now = new Date();
+            const weekDays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const weekIndex = now.getDay();
+            const weekText = weekDays[weekIndex];
+            document.getElementById('currentTimeWeek').textContent = `${hours}:${minutes}:${seconds} | ${weekText}`;
+            
+            const offWorkEl = document.getElementById('offWorkTime');
+            if (weekIndex === 0 || weekIndex === 6) {
+                offWorkEl.textContent = "今日休息 🛌";
+                offWorkEl.classList.add('rest');
+            } else {
+                offWorkEl.classList.remove('rest');
+                const offWorkTime = new Date(now);
+                offWorkTime.setHours(18, 30, 0);
+                const diff = offWorkTime - now;
+                if (diff <= 0) {
+                    offWorkEl.textContent = "已下班 🎉";
+                } else {
+                    const diffHours = Math.floor(diff / 3600000);
+                    const diffMinutes = Math.floor((diff % 3600000) / 60000);
+                    const diffSeconds = Math.floor((diff % 60000) / 1000);
+                    offWorkEl.textContent = `${String(diffHours).padStart(2, '0')}:${String(diffMinutes).padStart(2, '0')}:${String(diffSeconds).padStart(2, '0')}`;
+                }
+            }
+            updateHolidayCountdown();
+        }
+
+        setInterval(updateTimeInfo, 1000);
+        updateTimeInfo();
+        updateHolidayCountdown();
+
+        // ===================== 眼睛交互游戏 =====================
+        const eyeSize = 130;
+        const ballSize = 50;
+        const moveRadius = (eyeSize - ballSize) / 2;
+        const sakuraNum = 2;
+        const sakuraStay = 0.06;
+
+        const faceBox = document.getElementById('faceBox');
+        const mouth = document.getElementById('mouth');
+        const eyeBall1 = document.getElementById('eyeBall1');
+        const eyeBall2 = document.getElementById('eyeBall2');
+        const eyeBalls = [eyeBall1, eyeBall2];
+        const gameSection = document.getElementById('gameSection');
+
+        document.addEventListener('mousemove', (e) => {
+            const eyeBoxX = faceBox.offsetLeft + faceBox.offsetWidth / 2;
+            const eyeBoxY = faceBox.offsetTop + 45;
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            const dx = mouseX - eyeBoxX;
+            const dy = mouseY - eyeBoxY;
+            const angle = Math.atan2(dy, dx);
+            const distance = Math.min(Math.sqrt(dx*dx + dy*dy), moveRadius);
+
+            const ballX = distance * Math.cos(angle);
+            const ballY = distance * Math.sin(angle);
+            eyeBalls.forEach(ball => ball.style.transform = `translate(${ballX}px, ${ballY}px)`);
+        });
+
+        let isDrag = false;
+        faceBox.addEventListener('mousedown', () => { 
+            isDrag = true; 
+            gameSection.style.cursor = "grabbing"; 
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (isDrag) {
+                const moveX = e.movementX * 0.2;
+                const moveY = e.movementY * 0.2;
+                faceBox.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.03)`;
+            }
+        });
+        
+        document.addEventListener('mouseup', resetFace);
+        document.addEventListener('mouseleave', resetFace);
+        
+        function resetFace() {
+            isDrag = false; 
+            gameSection.style.cursor = "crosshair";
+            faceBox.style.transform = `translate(0, 0) scale(1)`;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            for(let i=0; i<sakuraNum; i++) createSakura(e.clientX, e.clientY);
+        });
+        
+        function createSakura(x, y) {
+            const sakura = document.createElement('div');
+            sakura.className = 'sakura'; 
+            document.body.appendChild(sakura);
+            const size = Math.random() * 2 + 4;
+            sakura.style.width = `${size}px`; 
+            sakura.style.height = `${size}px`;
+            const pinkVal = Math.floor(190 + Math.random()*30);
+            sakura.style.backgroundColor = `rgb(${255}, ${pinkVal}, ${pinkVal+10})`;
+            sakura.style.left = `${x - size/2}px`; 
+            sakura.style.top = `${y - size/2}px`;
+            sakura.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+            let opacity = 0.6 - Math.random()*0.2;
+            const timer = setInterval(() => {
+                opacity -= sakuraStay; 
+                sakura.style.opacity = opacity;
+                if(opacity <= 0){ 
+                    clearInterval(timer); 
+                    sakura.remove(); 
+                }
+            }, 20);
+        }
+
+        mouth.addEventListener('mouseover', () => {
+            if(!faceBox.classList.contains('laugh')) mouth.classList.add('smile');
+        });
+        
+        mouth.addEventListener('mouseout', () => {
+            if(!faceBox.classList.contains('laugh')) mouth.classList.remove('smile');
+        });
+        
+        let isLaughing = false;
+        mouth.addEventListener('click', () => {
+            if(isLaughing) return;
+            isLaughing = true;
+            mouth.classList.remove('smile'); 
+            mouth.classList.add('laugh');
+            faceBox.classList.add('laugh');
+            setTimeout(() => {
+                mouth.classList.remove('laugh'); 
+                faceBox.classList.remove('laugh');
+                isLaughing = false;
+            }, 900);
+        });
+
+        // ===================== 物理沙盒游戏 =====================
+        const canvas = document.getElementById('physicsCanvas');
+        const ctx = canvas.getContext('2d');
+        const GRAVITY_POWER = 0.28;
+        const FRICTION = 0.97;
+        const BOUNCE = 0.78;
+        let gravityX = 0, gravityY = GRAVITY_POWER;
+        let objects = [];
+        let selectedObject = null;
+        let mouseX = 0, mouseY = 0, lastMouseX = 0, lastMouseY = 0;
+        const MAX_OBJECTS = 80;
+        let hoveredObjIndex = -1;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+
+        const SOFT_MACARON = [
+            '#FFCCD5', '#FFE5E5', '#FFE8CC', '#E5F0FF', '#D4E7D4', '#E8E5FF',
+            '#FFD8E4', '#E5FFE5', '#F0E5FF', '#FFE5F0', '#FFC8DD', '#FFE4E1',
+            '#F0F8FF', '#F5FFFA', '#F8F8FF', '#FFF0F5', '#F5F5DC', '#FDF5E6'
+        ];
+        
+        const HIGH_SAT_COLOR = [ '#FF6B9D', '#FF9EBB', '#FFD166', '#06D6A0', '#118AB2' ];
+        
+        function getRandomColor() {
+            if(Math.random() < 0.9) {
+                return SOFT_MACARON[Math.floor(Math.random() * SOFT_MACARON.length)];
+            } else {
+                return HIGH_SAT_COLOR[Math.floor(Math.random() * HIGH_SAT_COLOR.length)];
+            }
+        }
+        
+        const EMOJI_LIST = ['❤️','⭐','🌸','🍬','✨','🍥','🌙','💫','🍭','☁️','💖','🍩','🍡','🍪','🥧','💮'];
+        const ALL_SHAPES = ['circle','square','ellipse','roundRect','triangle','rhombus','trapezoid','hexagon','star','heart','cross'];
+
+        class PhysicsObject {
+            constructor(x, y) {
+                this.x = x; 
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = (Math.random() - 0.5) * 3;
+                this.isDragging = false;
+                this.isHovered = false;
+                this.fillColor = getRandomColor();
+                this.size = 10 + Math.random() * 12;
+                this.type = ALL_SHAPES[Math.floor(Math.random() * ALL_SHAPES.length)];
+                this.mass = this.getMassByShape();
+                this.isPureEmoji = Math.random() < 0.08;
+                this.emoji = EMOJI_LIST[Math.floor(Math.random() * EMOJI_LIST.length)];
+            }
+            
+            getMassByShape(){
+                const baseMass = this.size * 0.1;
+                switch(this.type){
+                    case 'circle': case 'ellipse': return baseMass * 0.9;
+                    case 'square': case 'roundRect': return baseMass * 1.2;
+                    case 'triangle': case 'rhombus': return baseMass * 0.8;
+                    case 'trapezoid': case 'hexagon': return baseMass * 1.1;
+                    case 'star': return baseMass * 1.5; 
+                    case 'heart': return baseMass * 0.7; 
+                    case 'cross': return baseMass * 2.0;
+                    default: return baseMass;
+                }
+            }
+            
+            update() {
+                this.vx += gravityX / this.mass; 
+                this.vy += gravityY / this.mass;
+                this.vx *= FRICTION; 
+                this.vy *= FRICTION;
+                
+                if (this.isDragging) {
+                    this.x = mouseX - this.size/2; 
+                    this.y = mouseY - this.size/2;
+                    this.vx = (mouseX - lastMouseX) * 0.8; 
+                    this.vy = (mouseY - lastMouseY) * 0.8;
+                } else {
+                    this.x += this.vx; 
+                    this.y += this.vy;
+                    this.handleBoundary();
+                }
+            }
+            
+            handleBoundary() {
+                const padding = 3;
+                if (this.x < padding) { 
+                    this.x = padding; 
+                    this.vx *= -BOUNCE; 
+                    this.vx *= 0.9; 
+                }
+                if (this.x + this.size > canvas.width - padding) { 
+                    this.x = canvas.width - padding - this.size; 
+                    this.vx *= -BOUNCE; 
+                    this.vx *= 0.9; 
+                }
+                if (this.y < padding) { 
+                    this.y = padding; 
+                    this.vy *= -BOUNCE; 
+                    this.vy *= 0.9; 
+                }
+                if (this.y + this.size > canvas.height - padding) { 
+                    this.y = canvas.height - padding - this.size; 
+                    this.vy *= -BOUNCE; 
+                    this.vy *= 0.9; 
+                }
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.shadowColor = 'rgba(0,0,0,0.06)';
+                ctx.shadowBlur = this.isHovered || this.isDragging ? 4 : 2;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+
+                const cx = this.x + this.size/2, cy = this.y + this.size/2, s = this.size/2;
+                
+                if(this.isPureEmoji) {
+                    ctx.font = `${s * 1.3}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(this.emoji, cx, cy);
+                } else {
+                    ctx.beginPath();
+                    switch(this.type) {
+                        case 'circle': ctx.arc(cx, cy, s, 0, Math.PI*2); break;
+                        case 'square': ctx.rect(this.x, this.y, this.size, this.size); break;
+                        case 'ellipse': ctx.ellipse(cx, cy, s*0.8, s*0.5, 0, 0, Math.PI*2); break;
+                        case 'roundRect': ctx.roundRect(this.x, this.y, this.size, this.size, 4); break;
+                        case 'triangle': ctx.moveTo(cx, this.y); ctx.lineTo(this.x, this.y+this.size); ctx.lineTo(this.x+this.size, this.y+this.size); ctx.closePath(); break;
+                        case 'rhombus': ctx.moveTo(cx, this.y); ctx.lineTo(this.x+this.size, cy); ctx.lineTo(cx, this.y+this.size); ctx.lineTo(this.x, cy); ctx.closePath(); break;
+                        case 'trapezoid': ctx.moveTo(this.x+s*0.2, this.y); ctx.lineTo(this.x+s*1.8, this.y); ctx.lineTo(this.x+this.size, this.y+this.size); ctx.lineTo(this.x, this.y+this.size); ctx.closePath(); break;
+                        case 'hexagon': for(let i=0;i<6;i++){let a=Math.PI/3*i;ctx.lineTo(cx+s*Math.cos(a), cy+s*Math.sin(a));} ctx.closePath(); break;
+                        case 'star': this.drawStar(cx, cy, s*0.8, s*0.4, 5); break;
+                        case 'heart': this.drawHeart(cx, cy, s*0.7); break;
+                        case 'cross': this.drawCross(cx, cy, s*0.6); break;
+                    }
+                    ctx.fillStyle = this.fillColor;
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            
+            drawStar(x, y, outerR, innerR, points) {
+                ctx.save(); 
+                ctx.translate(x, y); 
+                ctx.rotate(-Math.PI/2);
+                const angle = Math.PI / points;
+                for(let i=0; i<2*points; i++){
+                    const r = i%2 ===0 ? outerR : innerR;
+                    ctx.lineTo(r*Math.cos(i*angle), r*Math.sin(i*angle));
+                }
+                ctx.closePath(); 
+                ctx.restore();
+            }
+            
+            drawHeart(x, y, s) {
+                ctx.moveTo(x, y+s*0.2);
+                ctx.bezierCurveTo(x-s*1.2, y-s*0.8, x-s*2, y+s*0.5, x, y+s*1.5);
+                ctx.bezierCurveTo(x+s*2, y+s*0.5, x+s*1.2, y-s*0.8, x, y+s*0.2);
+                ctx.closePath();
+            }
+            
+            drawCross(x, y, s) {
+                ctx.rect(x-s, y-s*0.2, s*2, s*0.4);
+                ctx.rect(x-s*0.2, y-s, s*0.4, s*2);
+            }
+            
+            isPointInside(px, py) {
+                return px >= this.x && px <= this.x+this.size && py >= this.y && py <= this.y+this.size;
+            }
+        }
+
+        function checkCollision(a, b) {
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            const minDist = (a.size + b.size)/2 - 3;
+            if(dist < minDist) {
+                const angle = Math.atan2(dy, dx);
+                const ax = -Math.cos(angle) * (minDist - dist)/2 / a.mass;
+                const ay = -Math.sin(angle) * (minDist - dist)/2 / a.mass;
+                const bx = Math.cos(angle) * (minDist - dist)/2 / b.mass;
+                const by = Math.sin(angle) * (minDist - dist)/2 / b.mass;
+                a.x += ax; a.y += ay; b.x += bx; b.y += by;
+                a.vx *= BOUNCE * 0.95; a.vy *= BOUNCE * 0.95;
+                b.vx *= BOUNCE * 0.95; b.vy *= BOUNCE * 0.95;
+            }
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            objects.forEach(obj => obj.update());
+            for(let i=0;i<objects.length;i++) 
+                for(let j=i+1;j<objects.length;j++) 
+                    checkCollision(objects[i],objects[j]);
+            objects.forEach(obj => obj.draw());
+            requestAnimationFrame(gameLoop);
+        }
+
+        function createRandomObject(x, y) {
+            if(objects.length >= MAX_OBJECTS) return;
+            objects.push(new PhysicsObject(x, y));
+        }
+
+        function setGravity(dir){
+            gravityX = 0; 
+            gravityY = 0;
+            switch(dir){
+                case 1: gravityY = GRAVITY_POWER; break;
+                case 2: gravityY = -GRAVITY_POWER; break;
+                case 3: gravityX = -GRAVITY_POWER; break;
+                case 4: gravityX = GRAVITY_POWER; break;
+            }
+        }
+
+        canvas.addEventListener('mousedown', e => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left; 
+            mouseY = e.clientY - rect.top;
+            lastMouseX = mouseX; 
+            lastMouseY = mouseY;
+            let hasSelect = false;
+            
+            for(let i=objects.length-1; i>=0; i--) {
+                const obj = objects[i];
+                if(obj.isPointInside(mouseX, mouseY)) {
+                    selectedObject = obj; 
+                    obj.isDragging = true;
+                    objects.splice(i,1); 
+                    objects.push(obj); 
+                    canvas.style.cursor = 'grabbing';
+                    hasSelect = true; 
+                    break;
+                }
+            }
+            
+            if(!hasSelect) createRandomObject(mouseX, mouseY);
+        });
+        
+        canvas.addEventListener('mousemove', e => {
+            const rect = canvas.getBoundingClientRect();
+            lastMouseX = mouseX; 
+            lastMouseY = mouseY;
+            mouseX = e.clientX - rect.left; 
+            mouseY = e.clientY - rect.top;
+            
+            hoveredObjIndex = -1;
+            for(let i=objects.length-1; i>=0; i--) {
+                const obj = objects[i];
+                obj.isHovered = obj.isPointInside(mouseX, mouseY);
+                if(obj.isHovered) {
+                    hoveredObjIndex = i;
+                    canvas.style.cursor = 'grab';
+                    break;
+                }else{
+                    canvas.style.cursor = selectedObject ? 'grabbing' : 'crosshair';
+                }
+            }
+        });
+        
+        canvas.addEventListener('mouseup', () => { 
+            if(selectedObject) selectedObject.isDragging = false; 
+            selectedObject = null; 
+            canvas.style.cursor = 'crosshair'; 
+        });
+        
+        canvas.addEventListener('mouseleave', () => { 
+            selectedObject && (selectedObject.isDragging = false); 
+            selectedObject = null; 
+            canvas.style.cursor = 'crosshair';
+            objects.forEach(obj => obj.isHovered = false);
+        });
+        
+        document.addEventListener('keydown', e => {
+            if(e.key >=1 && e.key <=4) setGravity(Number(e.key));
+            if(e.key === ' ') objects = [];
+        });
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        gameLoop();
+
+        // ===================== 今日代办事项 【已删除清空按钮相关所有代码】 =====================
+        const todoInput = document.getElementById('todoInput');
+        const todoAddBtn = document.getElementById('todoAddBtn');
+        const todoList = document.getElementById('todoList');
+
+        // 初始化代办列表
+        let todos = JSON.parse(localStorage.getItem('cureTodoList')) || [];
+        renderTodos();
+
+        // 添加代办事件
+        todoAddBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', e => e.key === 'Enter' && addTodo());
+
+        // 添加代办
+        function addTodo() {
+            const text = todoInput.value.trim();
+            if (!text) return;
+            const todo = { id: Date.now(), text, completed: false };
+            todos.unshift(todo);
+            saveTodos();
+            renderTodos();
+            todoInput.value = '';
+            todoInput.focus();
+        }
+
+        // 渲染代办列表
+        function renderTodos() {
+            if (todos.length === 0) {
+                todoList.innerHTML = '<li class="todo-empty">暂无代办事项，添加一个吧 ✨</li>';
+                return;
+            }
+            todoList.innerHTML = todos.map(todo => `
+                <li class="todo-item" data-id="${todo.id}">
+                    <div class="todo-checkbox ${todo.completed ? 'checked' : ''}"></div>
+                    <div class="todo-text ${todo.completed ? 'completed' : ''}">${todo.text}</div>
+                    <button class="todo-delete">×</button>
+                </li>
+            `).join('');
+            
+            // 绑定勾选/删除事件
+            document.querySelectorAll('.todo-checkbox').forEach(box => {
+                box.addEventListener('click', toggleTodo);
+            });
+            document.querySelectorAll('.todo-delete').forEach(btn => {
+                btn.addEventListener('click', deleteTodo);
+            });
+        }
+
+        // 切换代办完成状态
+        function toggleTodo(e) {
+            const id = +e.target.closest('.todo-item').dataset.id;
+            todos = todos.map(todo => todo.id === id ? { ...todo, completed: !todo.completed } : todo);
+            saveTodos();
+            renderTodos();
+        }
+
+        // 删除单个代办
+        function deleteTodo(e) {
+            const id = +e.target.closest('.todo-item').dataset.id;
+            todos = todos.filter(todo => todo.id !== id);
+            saveTodos();
+            renderTodos();
+        }
+
+        // 保存到本地存储
+        function saveTodos() {
+            localStorage.setItem('cureTodoList', JSON.stringify(todos));
+        }
+
+        // ===================== 美食功能 =====================
+        const foodButton = document.getElementById('foodButton');
+        const foodResult = document.getElementById('foodResult');
+        let isRolling = false;
+        const ROLL_TIME = 1500;
+        let rollTimer = null;
+        
+        const foodList = [
+            {name: "麻辣烫", type: "中式", emoji: "🍲", category: "辣味"},
+            {name: "火锅", type: "中式", emoji: "🥘", category: "聚餐"},
+            {name: "烤肉", type: "中式", emoji: "🥩", category: "烧烤"},
+            {name: "饺子", type: "中式", emoji: "🥟", category: "主食"},
+            {name: "炒饭", type: "中式", emoji: "🍚", category: "主食"},
+            {name: "麻辣香锅", type: "中式", emoji: "🌶️", category: "辣味"},
+            {name: "酸菜鱼", type: "中式", emoji: "🐟", category: "鱼类"},
+            {name: "烤鱼", type: "中式", emoji: "🐠", category: "鱼类"},
+            {name: "小龙虾", type: "中式", emoji: "🦞", category: "海鲜"},
+            {name: "烧烤", type: "中式", emoji: "🍢", category: "烧烤"},
+            {name: "米线", type: "中式", emoji: "🍜", category: "面食"},
+            {name: "螺蛳粉", type: "中式", emoji: "🍜", category: "辣味"},
+            {name: "冒菜", type: "中式", emoji: "🥘", category: "辣味"},
+            {name: "烤鸭", type: "中式", emoji: "🦆", category: "肉类"},
+            {name: "羊肉串", type: "中式", emoji: "🍢", category: "烧烤"},
+            {name: "臭豆腐", type: "中式", emoji: "🧀", category: "小吃"},
+            {name: "煎饼果子", type: "中式", emoji: "🥞", category: "小吃"},
+            {name: "麻辣拌", type: "中式", emoji: "🥗", category: "辣味"},
+            {name: "过桥米线", type: "中式", emoji: "🍜", category: "面食"},
+            {name: "热干面", type: "中式", emoji: "🍜", category: "面食"},
+            {name: "肉夹馍", type: "中式", emoji: "🥙", category: "小吃"},
+            {name: "凉皮", type: "中式", emoji: "🥒", category: "小吃"},
+            {name: "小笼包", type: "中式", emoji: "🥟", category: "点心"},
+            {name: "生煎包", type: "中式", emoji: "🥟", category: "点心"},
+            {name: "牛肉面", type: "中式", emoji: "🍜", category: "面食"},
+            {name: "炸酱面", type: "中式", emoji: "🍜", category: "面食"},
+            {name: "锅贴", type: "中式", emoji: "🥟", category: "点心"},
+            {name: "馄饨", type: "中式", emoji: "🥟", category: "面食"},
+            {name: "烧卖", type: "中式", emoji: "🥟", category: "点心"},
+            {name: "肠粉", type: "中式", emoji: "🍜", category: "小吃"},
+            {name: "披萨", type: "西式", emoji: "🍕", category: "快餐"},
+            {name: "汉堡", type: "西式", emoji: "🍔", category: "快餐"},
+            {name: "意大利面", type: "西式", emoji: "🍝", category: "面食"},
+            {name: "牛排", type: "西式", emoji: "🥩", category: "肉类"},
+            {name: "沙拉", type: "西式", emoji: "🥗", category: "健康"},
+            {name: "三明治", type: "西式", emoji: "🥪", category: "快餐"},
+            {name: "蛋包饭", type: "西式", emoji: "🍳", category: "主食"},
+            {name: "咖喱饭", type: "西式", emoji: "🍛", category: "主食"},
+            {name: "焗饭", type: "西式", emoji: "🍚", category: "主食"},
+            {name: "炸鸡", type: "西式", emoji: "🍗", category: "快餐"},
+            {name: "热狗", type: "西式", emoji: "🌭", category: "快餐"},
+            {name: "薯条", type: "西式", emoji: "🍟", category: "小吃"},
+            {name: "洋葱圈", type: "西式", emoji: "🧅", category: "小吃"},
+            {name: "墨西哥卷", type: "西式", emoji: "🌯", category: "快餐"},
+            {name: "千层面", type: "西式", emoji: "🍝", category: "面食"},
+            {name: "奶油蘑菇汤", type: "西式", emoji: "🍲", category: "汤类"},
+            {name: "罗宋汤", type: "西式", emoji: "🍲", category: "汤类"},
+            {name: "奶油培根意面", type: "西式", emoji: "🍝", category: "面食"},
+            {name: "芝士通心粉", type: "西式", emoji: "🧀", category: "面食"},
+            {name: "烤肠", type: "西式", emoji: "🌭", category: "小吃"},
+            {name: "寿司", type: "日韩", emoji: "🍣", category: "海鲜"},
+            {name: "拉面", type: "日韩", emoji: "🍜", category: "面食"},
+            {name: "日式定食", type: "日韩", emoji: "🍱", category: "套餐"},
+            {name: "关东煮", type: "日韩", emoji: "🍢", category: "小吃"},
+            {name: "章鱼小丸子", type: "日韩", emoji: "🐙", category: "小吃"},
+            {name: "石锅拌饭", type: "日韩", emoji: "🍚", category: "主食"},
+            {name: "泡菜汤", type: "日韩", emoji: "🍲", category: "汤类"},
+            {name: "冷面", type: "日韩", emoji: "🍜", category: "面食"},
+            {name: "天妇罗", type: "日韩", emoji: "🍤", category: "油炸"},
+            {name: "鳗鱼饭", type: "日韩", emoji: "🐟", category: "鱼类"},
+            {name: "烧鸟", type: "日韩", emoji: "🍢", category: "烧烤"},
+            {name: "炸猪排", type: "日韩", emoji: "🍖", category: "肉类"},
+            {name: "大酱汤", type: "日韩", emoji: "🍲", category: "汤类"},
+            {name: "韩式炸鸡", type: "日韩", emoji: "🍗", category: "快餐"},
+            {name: "部队锅", type: "日韩", emoji: "🥘", category: "火锅"},
+            {name: "紫菜包饭", type: "日韩", emoji: "🍙", category: "主食"},
+            {name: "日式咖喱", type: "日韩", emoji: "🍛", category: "主食"},
+            {name: "味增汤", type: "日韩", emoji: "🍲", category: "汤类"},
+            {name: "韩式拌饭", type: "日韩", emoji: "🍚", category: "主食"},
+            {name: "日式炸虾", type: "日韩", emoji: "🍤", category: "海鲜"},
+            {name: "泰国冬阴功", type: "东南亚", emoji: "🍲", category: "汤类"},
+            {name: "越南河粉", type: "东南亚", emoji: "🍜", category: "面食"},
+            {name: "新加坡肉骨茶", type: "东南亚", emoji: "🍖", category: "汤类"},
+            {name: "印尼炒饭", type: "东南亚", emoji: "🍚", category: "主食"},
+            {name: "马来西亚沙爹", type: "东南亚", emoji: "🍢", category: "烧烤"},
+            {name: "泰式绿咖喱", type: "东南亚", emoji: "🍛", category: "主食"},
+            {name: "越南春卷", type: "东南亚", emoji: "🌯", category: "小吃"},
+            {name: "新加坡海南鸡饭", type: "东南亚", emoji: "🍚", category: "主食"},
+            {name: "泰式炒河粉", type: "东南亚", emoji: "🍜", category: "面食"},
+            {name: "芒果糯米饭", type: "东南亚", emoji: "🥭", category: "甜品"},
+            {name: "串串香", type: "其他", emoji: "🍢", category: "火锅"},
+            {name: "钵钵鸡", type: "其他", emoji: "🍗", category: "小吃"},
+            {name: "烤冷面", type: "其他", emoji: "🍜", category: "小吃"},
+            {name: "煎饼", type: "其他", emoji: "🥞", category: "小吃"},
+            {name: "卤煮", type: "其他", emoji: "🍖", category: "小吃"},
+            {name: "驴肉火烧", type: "其他", emoji: "🥙", category: "小吃"},
+            {name: "锅盔", type: "其他", emoji: "🥯", category: "小吃"},
+            {name: "油条", type: "其他", emoji: "🥖", category: "早餐"},
+            {name: "豆浆", type: "其他", emoji: "🥛", category: "饮品"},
+        ];
+        
+        let lastFood = null;
+        
+        foodButton.addEventListener('click', function() {
+            if (isRolling) return;
+            isRolling = true;
+            
+            this.style.transform = "scale(0.95)";
+            setTimeout(() => {
+                this.style.transform = "";
+            }, 150);
+            
+            foodResult.innerHTML = "正在抽签...";
+            foodResult.classList.remove('highlighted');
+            
+            const startTime = Date.now();
+            rollTimer = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / ROLL_TIME, 1);
+                const speedRatio = 1 - Math.pow(progress, 3);
+                
+                let tempFood;
+                do {
+                    tempFood = foodList[Math.floor(Math.random() * foodList.length)];
+                } while (tempFood.name === lastFood?.name && foodList.length > 1);
+                
+                foodResult.innerHTML = `${tempFood.emoji} ${tempFood.name} ${tempFood.emoji}`;
+                
+                if (progress >= 1) {
+                    clearInterval(rollTimer);
+                    rollTimer = null;
+                    
+                    let selectedFood;
+                    let attempts = 0;
+                    do {
+                        selectedFood = foodList[Math.floor(Math.random() * foodList.length)];
+                        attempts++;
+                    } while (selectedFood.name === lastFood?.name && attempts < 5);
+                    
+                    lastFood = selectedFood;
+                    
+                    foodResult.innerHTML = `${selectedFood.emoji} ${selectedFood.name} ${selectedFood.emoji}`;
+                    foodResult.classList.add('highlighted');
+                    
+                    createHearts(foodResult, 5);
+                    
+                    setTimeout(() => {
+                        isRolling = false;
+                    }, 800);
+                }
+            }, 30);
+        });
+
+        // ===================== 爱心互动特效 =====================
         const titleWrap = document.getElementById('titleWrap');
         const footerDecor = document.getElementById('footerDecor');
-        const body = document.body;
-        // 生成爱心粒子的公共方法
+        
         function createHearts(parent, num = 10) {
             for(let i = 0; i < num; i++) {
                 const heart = document.createElement('span');
@@ -287,13 +2020,13 @@
                 setTimeout(() => heart.remove(), 2200);
             }
         }
-        // 互动1：点击标题 → 飘落爱心（原有保留+升级数量）
-        titleWrap.addEventListener('click', () => createHearts(titleWrap, 15));
-        // 互动2：点击底部爱心装饰 → 飘落爱心（新增）
-        footerDecor.addEventListener('click', () => createHearts(footerDecor, 8));
-        // 互动3：点击页面任意空白处 → 全屏飘落爱心（重磅新增！处处可互动）
-        body.addEventListener('click', (e) => {
-            if(!e.target.closest('.container *')) {
+        
+        titleWrap.addEventListener('click', () => createHearts(titleWrap, 12));
+        footerDecor.addEventListener('click', () => createHearts(footerDecor, 6));
+        
+        document.body.addEventListener('click', (e) => {
+            if(!e.target.closest('.container *') && !e.target.closest('.game-section *') && 
+               !e.target.closest('.todo-section *') && !e.target.closest('.food-section *')) {
                 const heart = document.createElement('span');
                 heart.className = 'heart';
                 heart.innerText = '♥';
@@ -302,24 +2035,20 @@
                 heart.style.position = 'absolute';
                 heart.style.fontSize = Math.random() * 8 + 16 + 'px';
                 heart.style.animationDelay = Math.random() * 0.8 + 's';
-                body.appendChild(heart);
+                document.body.appendChild(heart);
                 setTimeout(() => heart.remove(), 2200);
             }
         });
-        // 互动4：背景自动生成随机漂浮爱心，无限循环（新增！背景动态互动）
+        
         setInterval(() => {
             const bgHeart = document.createElement('span');
             bgHeart.className = 'bg-heart';
             bgHeart.innerText = '♥';
             bgHeart.style.left = Math.random() * 100 + '%';
             bgHeart.style.animationDelay = Math.random() * 15 + 's';
-            body.appendChild(bgHeart);
+            document.body.appendChild(bgHeart);
             setTimeout(() => bgHeart.remove(), 15000);
         }, 1000);
     </script>
 </body>
-</html>
-    
-  </body>
-  
 </html>
